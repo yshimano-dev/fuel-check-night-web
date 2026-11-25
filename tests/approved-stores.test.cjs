@@ -6,9 +6,17 @@ const html=fs.readFileSync(path.join(dir,'index.html'),'utf8');
 test('only owner-published stores in official registry, no staff code',()=>{
  const win={};vm.runInNewContext(code,{window:win});
  assert.ok(Array.isArray(win.FUEL_APPROVED_STORES));
- assert.equal(win.FUEL_APPROVED_STORES.length,1);
+ assert.equal(win.FUEL_APPROVED_STORES.length,2);
  assert.equal(win.FUEL_APPROVED_STORES[0].id,'ito');
  assert.deepEqual(Array.from(win.FUEL_APPROVED_STORES[0].tanks,t=>t.no),[1,2,3,10]);
+ const newStore=win.FUEL_APPROVED_STORES[1];
+ assert.equal(newStore.id,'misakigaoka');
+ assert.equal(newStore.name,'美咲が丘店');
+ assert.deepEqual(Array.from(newStore.tanks,t=>[t.no,t.oil,t.capacity]),[
+  [1,'R','40KL'],[2,'H','10KL'],[3,'D','10KL'],[10,'K','20KL']
+ ]);
+ assert.equal('posCardName' in newStore,false);
+ assert.equal('posCardNo' in newStore,false);
  assert.ok(!/staffCode\s*:/.test(code));
  assert.ok(!/["']99["']/.test(code));
 });

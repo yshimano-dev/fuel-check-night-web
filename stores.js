@@ -11,6 +11,16 @@
        {no:3,capacity:"14KL",oil:"D"},
        {no:10,capacity:"20KL",oil:"K"}
      ]
+   },
+   {
+     id:"misakigaoka",
+     name:"美咲が丘店",
+     tanks:[
+       {no:1,capacity:"40KL",oil:"R"},
+       {no:2,capacity:"10KL",oil:"H"},
+       {no:3,capacity:"10KL",oil:"D"},
+       {no:10,capacity:"20KL",oil:"K"}
+     ]
    }
  ];
  root.FUEL_APPROVED_STORES=Object.freeze(stores.map(s=>Object.freeze({

@@ -300,7 +300,7 @@ function renderPos(){
  const hint=el('posSelectionHint');
  hint.textContent=pos==='ENERIS'?
  ('この店舗で選ぶカード：'+chosenName+'／選択番号：'+chosenNo+
-  '。担当者の指定方法は店舗別に設定（共有リンクには含まれません）。'):
+  '。※店舗ごとに指定されたカード名称・番号を選んでください。異なる場合は上部の「カードを変更・登録」で保存。担当者の指定方法も店舗別に設定できます。'):
  'POS21用の操作案内です。カード選択や担当者コードは店舗の正式設定を確認してください。';
  hint.classList.toggle('needs-config',pos==='ENERIS'&&(!store.posCardName||!store.posCardNo));
  el('posNote').textContent=pos==='ENERIS'?

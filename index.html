@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123d56">
-<title>荷卸し検証｜夜勤作業ガイド</title><link rel="stylesheet" href="./style.css?v=v0_5_4"></head>
+<title>荷卸し検証｜夜勤作業ガイド</title><link rel="stylesheet" href="./style.css?v=v0_5_5"></head>
 <body>
 <header class="top"><div class="top-inner"><h1>荷卸し検証・夜勤ガイド</h1><p>上から順番に操作・数字入力・判定確認</p></div></header>
 <main>
@@ -23,6 +23,7 @@
       </div>
       <button type="button" id="quickEditCard" class="outline">カードを変更・登録</button>
     </div>
+    <p class="caption">店舗ごとに指定されたカード名称・選択番号を確認してください。別店舗で異なる場合は「カードを変更・登録」で一度保存すると、次回からその店舗の設定が自動表示されます。</p>
     <div id="quickCardEditor" hidden>
       <label for="quickCardName">① POS画面の「カード名称」に表示される名前</label>
       <input id="quickCardName" type="text" maxlength="70" placeholder="例：入庫（JX日光）" autocomplete="off">
@@ -178,10 +179,11 @@
  <footer>
  <small>非公式の業務補助ツールです。入力した数字と店舗設定はこの端末のブラウザに保存され、写真や数字を外部AIへ送信しません。</small>
  <div class="release-meta" aria-label="アプリのバージョン">
-  <span id="releaseVersion" data-version="0.5.4" data-revision="5">改訂第5版 · Ver.0.5.4</span>
+  <span id="releaseVersion" data-version="0.5.5" data-revision="5">改訂第5版 · Ver.0.5.5</span>
   <details class="release-history">
    <summary>改訂履歴</summary>
    <ol id="releaseHistory">
+    <li>Ver.0.5.5（2026/12/07）入庫カード名と選択番号は店舗別の指定に従う注意を追加</li>
     <li>Ver.0.5.4（2026/12/07）POS数量の2,000→2000入力、単位なし画面と油種の並び違いを注意表示</li>
     <li>Ver.0.5.3（2026/11/26）美咲が丘店を追加（タンクNo.1・2・3・10と油種・容量を登録）</li>
     <li>Ver.0.5.2（2026/11/16）朝の引継ぎ完了チェックを削除し、引継ぎ案内だけを残す</li>
@@ -204,7 +206,7 @@
 <div class="bottom">
  <button type="button" id="goTop">最初へ</button><button type="button" id="goResult">判定</button><button type="button" id="goPaper">紙へ転記</button>
 </div>
-<script src="./stores.js?v=v0_5_4"></script>
-<script src="./app.js?v=v0_5_4"></script>
-<script src="./visual-guide.js?v=v0_5_4"></script>
+<script src="./stores.js?v=v0_5_5"></script>
+<script src="./app.js?v=v0_5_5"></script>
+<script src="./visual-guide.js?v=v0_5_5"></script>
 </body></html>

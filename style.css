@@ -192,3 +192,15 @@ footer{text-align:center;color:#6c8190;margin:23px 0;font-size:12px}.bottom{posi
 .start-job button{background:#e5f1f9;border:1px solid #87b2ce;border-radius:8px;color:#145477;font-size:13px;font-weight:800;padding:10px;max-width:152px;line-height:1.4}
 .start-job .caption{margin:0;grid-column:1/-1}
 @media(max-width:460px){.start-job{grid-template-columns:minmax(0,1fr) 143px}.start-job button{font-size:12px;padding:9px 7px}}
+
+/* Ver.0.5.7 - readability of supplemental descriptions on smartphones. */
+.step-heading p{font-size:15px;line-height:1.55;font-weight:600;color:#476174}
+.source-block p{font-size:16px;line-height:1.55;font-weight:600;color:#284e65;overflow-wrap:anywhere}
+.fuel-input small{font-size:15px;line-height:1.55;font-weight:600;color:#50697b}
+.step .caption{font-size:14px;line-height:1.65;color:#526f81}
+@media(max-width:460px){
+ .step-heading p{font-size:15px}
+ .source-block p{font-size:15px}
+ .fuel-input small{font-size:15px}
+ .step .caption{font-size:14px}
+}

@@ -184,3 +184,11 @@ footer{text-align:center;color:#6c8190;margin:23px 0;font-size:12px}.bottom{posi
 .pos-quantity-alert p{font-size:13px;line-height:1.7;margin:8px 0 0}
 .fuel-order-tip{margin:10px 0 13px;padding:10px 12px;border-left:4px solid #397eac;border-radius:7px;background:#eaf4fb;color:#26516e;font-size:13px;line-height:1.7}
 .fuel-order-tip p{margin:5px 0 0}
+
+/* Start clean at the top, before following the manual steps. */
+.start-job{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:9px 12px;border-left:4px solid #2d7196;background:#f7fbfe;padding:13px 14px}
+.start-job strong{font-size:15px;color:#174761}
+.start-job #previousJobStatus{margin:4px 0 0;font-size:12px;line-height:1.55;color:#526e80}
+.start-job button{background:#e5f1f9;border:1px solid #87b2ce;border-radius:8px;color:#145477;font-size:13px;font-weight:800;padding:10px;max-width:152px;line-height:1.4}
+.start-job .caption{margin:0;grid-column:1/-1}
+@media(max-width:460px){.start-job{grid-template-columns:minmax(0,1fr) 143px}.start-job button{font-size:12px;padding:9px 7px}}

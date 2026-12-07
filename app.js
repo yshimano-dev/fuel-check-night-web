@@ -410,6 +410,13 @@ function updateProgress(){
  const root=el('progressLine');root.replaceChildren();
  for(let i=0;i<9;i++)root.append(make('span',i<progress?'done':''));
  el('dateLabel').textContent='入力済み：'+data+' / '+(activeStore().tanks.length*5)+'個';
+ const status=el('previousJobStatus');
+ if(status){
+  const remainingChecks=flags.filter(x=>Boolean(session().checks[x])).length;
+  status.textContent=(data||remainingChecks)?
+   '「'+activeStore().name+'」の保存データ：数字'+data+'件／チェック'+remainingChecks+'件。開始前にクリアしてください。':
+   '「'+activeStore().name+'」の数字・チェックは空です。①から順番に進められます。';
+ }
 }
 function renderChecks(){
  for(const inp of document.querySelectorAll('[data-check]'))inp.checked=Boolean(session().checks[inp.dataset.check]);
@@ -424,8 +431,11 @@ function clearActiveJob(){
  const transfer=el('transferWrap');if(transfer){transfer.scrollLeft=0;transfer.scrollTop=0;}
 }
 function startNewJob(){
- if(!confirm('この店舗の入力数字とチェックを消去して、新しい荷卸しを始めますか？'))return;
- state.sessions[state.active]=blankSession();save();renderAll();el('step1').scrollIntoView({behavior:'smooth'});
+ if(!confirm('「'+activeStore().name+'」の前回の入力数字・判定・作業チェックをすべて消して、新しい荷卸しを始めますか？\n\n※タンク設定・入庫カード・担当者の設定は残ります。'))return;
+ state.sessions[state.active]=blankSession();
+ save();renderAll();
+ const transfer=el('transferWrap');if(transfer){transfer.scrollLeft=0;transfer.scrollTop=0;}
+ el('step1').scrollIntoView({behavior:'smooth',block:'start'});
 }
 function init(){
  load();renderAll();

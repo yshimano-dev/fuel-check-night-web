@@ -177,3 +177,10 @@ footer{text-align:center;color:#6c8190;margin:23px 0;font-size:12px}.bottom{posi
 .morning-handoff{padding:12px;border:2px solid #318565;border-radius:10px;background:#eef8f1;margin:14px 0}
 .morning-handoff>strong{color:#236348;font-size:16px}
 .morning-handoff p{font-size:14px;margin:8px 0}
+
+/* 2026-12-07: prevent POS input mistakes and swapped fuel types. */
+.pos-quantity-alert{margin:12px 0;padding:11px 12px;border:2px solid #d77735;border-radius:9px;background:#fff4e8;color:#7b3c1d}
+.pos-quantity-alert>strong{font-size:16px;color:#a23c17}
+.pos-quantity-alert p{font-size:13px;line-height:1.7;margin:8px 0 0}
+.fuel-order-tip{margin:10px 0 13px;padding:10px 12px;border-left:4px solid #397eac;border-radius:7px;background:#eaf4fb;color:#26516e;font-size:13px;line-height:1.7}
+.fuel-order-tip p{margin:5px 0 0}

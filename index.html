@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="ja">
 <head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#123d56">
-<title>荷卸し検証｜夜勤作業ガイド</title><link rel="stylesheet" href="./style.css?v=v0_5_3"></head>
+<title>荷卸し検証｜夜勤作業ガイド</title><link rel="stylesheet" href="./style.css?v=v0_5_4"></head>
 <body>
 <header class="top"><div class="top-inner"><h1>荷卸し検証・夜勤ガイド</h1><p>上から順番に操作・数字入力・判定確認</p></div></header>
 <main>
@@ -73,6 +73,7 @@
   <div class="source-block source-a"><span class="field-symbol">A</span><div><h3>荷卸し前の計算在庫</h3><p>タンク管理表の「計算在庫（L）」</p></div></div>
   <div id="inputsA" class="input-grid"></div>
   <div class="source-block source-b"><span class="field-symbol">B</span><div><h3>荷卸し前の実在庫</h3><p>到着直後に取った油面計レシートの「在庫量（L）」</p></div></div>
+  <p class="fuel-order-tip">転記するときは伝票の行順ではなく、<strong>油種とタンクNo.</strong>を確認してください。書類によって軽油と灯油の順番が異なることがあります。</p>
   <div id="inputsB" class="input-grid"></div>
  </section>
 
@@ -94,10 +95,15 @@
   <h3>入庫（仕入）の操作順</h3>
   <div id="postPosPath" class="path"></div>
   <p id="posRepeatTip" class="pos-repeat-tip"><strong>↻ ほかのタンクもある場合：</strong>［商品パネル］に戻り、油種 → タンクNo. → 数量をタンクごとに繰り返す。</p>
+  <div class="pos-quantity-alert" role="note">
+   <strong>POSの数量入力：2,000Lは「2000」と入力！</strong>
+   <p>今回の操作例では、POSの入力画面に単位表示がなくても、納品伝票に「2,000」とあれば<strong>2000</strong>を入力します。「2」に省略しないでください。ほかの店舗では入力単位を正式な手順で確認してください。</p>
+   <p>入力後は<strong>POSレシートの油種・タンクNo.・数量</strong>を納品伝票と照合。2,000Lのはずが「2.00L」と印字された場合は不一致です。誤入力を見つけても、自己判断で差額を追加入庫せず権限のある担当者に確認してください。修正前後の控えも勝手に廃棄しないでください。</p>
+  </div>
   <div id="posSelectionHint" class="pos-selection-hint" role="status"></div>
   <div class="staff-code-card"><strong>この店舗の担当者指定</strong><p id="staffMethodStep"></p><button type="button" id="stepEditStaffMethod" class="outline">指定方法を変更</button><p class="caption">店舗によりコード入力、または「担当者」から「夜勤」などのボタン選択になります。正式なPOS画面を確認してください。</p></div>
   <p class="caption" id="posNote"></p>
-  <label class="check"><input type="checkbox" data-check="posEntered">POSの入庫処理が完了したことを確認した</label>
+  <label class="check"><input type="checkbox" data-check="posEntered">POS入庫処理を終え、納品伝票とPOS出力レシートの油種・数量を照合した</label>
   <div class="receipt-keep-alert" role="note">
    <strong>重要：POS入庫処理で出たレシートは捨てない！</strong>
    <p>ローリーから受け取った<strong>納品伝票</strong>と、POS入庫処理後に出力された<strong>レシート</strong>を必ず1セットにして保管し、朝に引き継いでください。</p>
@@ -115,6 +121,7 @@
   <div class="source-block source-d"><span class="field-symbol">D</span><div><h3>荷卸し後の実在庫</h3><p>荷卸し後の油面計レシート「在庫量（L）」</p></div></div>
   <div id="inputsD" class="input-grid"></div>
   <div class="source-block source-q"><span class="field-symbol">④</span><div><h3>今回入荷数量（L）</h3><p>ローリーの納品伝票で数量を確認 → 荷卸し後POSの「当日入荷（L）」と照合</p></div></div>
+  <div class="fuel-order-tip" role="note"><strong>伝票とレシートの並び順に注意！</strong><p>今回の納品書は「ハイオク → レギュラー → 灯油 → 軽油」、POS入庫レシートは「ハイオク → レギュラー → 軽油 → 灯油」です。上から3・4行目をそのまま写さず、<strong>油種・タンクNo.・L単位の数量</strong>で照合してください。</p></div>
   <div class="role-note"><strong>④に入力する数字：</strong>今回、<strong>各タンクへ実際に入荷した数量</strong>です。ローリーから受け取った納品伝票の油種・数量と、荷卸し後のPOS「タンク管理表」の<strong>当日入荷（L）</strong>欄を見比べ、一致した数字を入力します。<strong>入荷なしは0L</strong>。同じ油種のタンクが複数ある場合は、油種の合計ではなく<strong>タンクごとの数量</strong>を確認してください。</div>
   <div id="inputsQ" class="input-grid"></div>
   <p class="caption">例：2026年10月24日の帳票では、H：4,000L／R：16,000L／D：4,000L／K：0L。納品伝票とPOSの数量が一致しない場合は、自己判断で転記せず担当者に確認します。</p>
@@ -127,7 +134,7 @@
   <p class="caption">数値判定は「販売・荷卸しの最終許可」ではありません。コンタミの疑い、帳票の不一致、上長確認事項は正式な判断フローを優先してください。</p>
   <div id="results" class="results"></div>
   <p class="caption">正式な紙への転記用の表は、次の「9. 紙へ転記」にあります。タンク番号・見出しを固定したまま数字を確認できます。</p>
-  <div class="warn">「×」「要入力」「基準未設定」があれば未完了です。数値が○でも、運転手への確認終了は店舗の他の必要な確認が終わってからにしてください。</div>
+  <div class="warn">「×」「要入力」「基準未設定」があれば未完了です。数値が○でも、<strong>納品伝票とPOS入庫レシートの油種・数量が一致しない場合は未確認</strong>です。店舗の正式な確認・判断が終わってからにしてください。</div>
  </section>
 
  <section class="step card" id="step9">
@@ -171,10 +178,11 @@
  <footer>
  <small>非公式の業務補助ツールです。入力した数字と店舗設定はこの端末のブラウザに保存され、写真や数字を外部AIへ送信しません。</small>
  <div class="release-meta" aria-label="アプリのバージョン">
-  <span id="releaseVersion" data-version="0.5.3" data-revision="5">改訂第5版 · Ver.0.5.3</span>
+  <span id="releaseVersion" data-version="0.5.4" data-revision="5">改訂第5版 · Ver.0.5.4</span>
   <details class="release-history">
    <summary>改訂履歴</summary>
    <ol id="releaseHistory">
+    <li>Ver.0.5.4（2026/12/07）POS数量の2,000→2000入力、単位なし画面と油種の並び違いを注意表示</li>
     <li>Ver.0.5.3（2026/11/26）美咲が丘店を追加（タンクNo.1・2・3・10と油種・容量を登録）</li>
     <li>Ver.0.5.2（2026/11/16）朝の引継ぎ完了チェックを削除し、引継ぎ案内だけを残す</li>
     <li>Ver.0.5.1（2026/11/16）POS入庫レシートとローリー納品伝票の保管、検証3枚セットと朝の引継ぎを明記</li>
@@ -196,7 +204,7 @@
 <div class="bottom">
  <button type="button" id="goTop">最初へ</button><button type="button" id="goResult">判定</button><button type="button" id="goPaper">紙へ転記</button>
 </div>
-<script src="./stores.js?v=v0_5_3"></script>
-<script src="./app.js?v=v0_5_3"></script>
-<script src="./visual-guide.js?v=v0_5_3"></script>
+<script src="./stores.js?v=v0_5_4"></script>
+<script src="./app.js?v=v0_5_4"></script>
+<script src="./visual-guide.js?v=v0_5_4"></script>
 </body></html>
